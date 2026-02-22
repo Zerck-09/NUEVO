@@ -1,1 +1,43 @@
-<!DOCTYPE html> <html> <head> <meta charset="UTF-8"> <title>Mi primera página</title> </head> <body> <h1>Hola, ya estoy en internet</h1> <p>Esta página está publicada con GitHub Pages.</p> </body> </html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mini Juego</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+}
+#player{
+    width:50px;
+    height:50px;
+    background:red;
+    position:absolute;
+    top:100px;
+    left:100px;
+}
+</style>
+</head>
+<body>
+
+<div id="player"></div>
+
+<script>
+let player = document.getElementById("player");
+let x = 100;
+let y = 100;
+
+document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowRight") x += 10;
+    if(e.key === "ArrowLeft") x -= 10;
+    if(e.key === "ArrowUp") y -= 10;
+    if(e.key === "ArrowDown") y += 10;
+
+    player.style.left = x + "px";
+    player.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
