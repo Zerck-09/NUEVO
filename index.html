@@ -3,502 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Neon Dodge</title>
+  <title>Mi Página Diaria</title>
   <style>
-    :root { color-scheme: dark; }
-    html, body { height: 100%; }
+    :root{ color-scheme: dark; }
     body{
       margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(900px 500px at 50% 20%, #1a1a2e, #050510);
+      color:#fff;
       display:grid;
       place-items:center;
-      background: radial-gradient(900px 500px at 50% 30%, #1a1a2e, #050510);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      user-select:none;
+      padding:18px;
     }
-    .wrap{
-      width:min(920px, 96vw);
-    }
-    .hud{
+    .app{ width:min(980px, 96vw); }
+    header{
       display:flex;
-      align-items:center;
       justify-content:space-between;
-      gap:12px;
-      margin: 10px 4px;
-      color:#e8e8ff;
-      opacity:.95;
-      font-weight:600;
-      letter-spacing:.2px;
-    }
-    .hud small{ opacity:.8; font-weight:500; }
-    .pill{
-      display:flex;
-      gap:10px;
       align-items:center;
-      padding:8px 12px;
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:999px;
-      background: rgba(10,10,20,.55);
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .card{
+      background: rgba(10,10,20,.7);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      padding:14px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
       backdrop-filter: blur(8px);
     }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:12px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    input, textarea{
+      width:100%;
+      box-sizing:border-box;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      color:#fff;
+      padding:10px 12px;
+      outline:none;
+    }
+    textarea{ min-height: 220px; resize: vertical; }
+    .row{ display:flex; gap:10px; align-items:center; }
     .btn{
       cursor:pointer;
       border:1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.08);
+      background: rgba(255,255,255,.10);
       color:#fff;
-      padding:8px 12px;
+      padding:10px 12px;
       border-radius:12px;
       font-weight:650;
-      transition: transform .08s ease, background .2s ease;
     }
-    .btn:active{ transform: scale(.98); }
-    canvas{
-      width:100%;
-      height:auto;
-      aspect-ratio: 16 / 9;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.14);
-      box-shadow: 0 18px 60px rgba(0,0,0,.55);
-      background: linear-gradient(180deg, rgba(10,10,24,.75), rgba(5,5,16,.92));
-      display:block;
-    }
-    .hint{
-      margin:10px 6px 0;
-      color:#cfcfff;
-      opacity:.75;
-      font-size:14px;
+    .btn:active{ transform: scale(.99); }
+    ul{ list-style:none; padding:0; margin:10px 0 0; }
+    li{
       display:flex;
-      justify-content:space-between;
-      flex-wrap:wrap;
       gap:10px;
+      align-items:center;
+      padding:10px 10px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      background: rgba(255,255,255,.06);
+      margin-bottom:10px;
     }
-    .overlay{
-      position:fixed;
-      inset:0;
-      display:none;
-      place-items:center;
-      background: rgba(0,0,0,.55);
-      backdrop-filter: blur(6px);
-      padding:20px;
+    .pill{
+      padding:6px 10px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,20,.55);
+      border-radius:999px;
+      opacity:.9;
+      font-size:13px;
     }
-    .card{
-      width:min(520px, 92vw);
-      border-radius:20px;
-      padding:18px 18px 14px;
-      border:1px solid rgba(255,255,255,.16);
-      background: rgba(10,10,20,.75);
-      box-shadow: 0 18px 70px rgba(0,0,0,.65);
-      color:#fff;
-    }
-    .card h2{ margin: 0 0 8px; }
-    .card p{ margin: 6px 0; opacity:.85; line-height:1.35; }
-    .row{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
-    .kbd{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      padding:2px 6px;
-      border-radius:8px;
-      border:1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.08);
-      opacity:.95;
+    .muted{ opacity:.75; }
+    .title{ font-size:20px; font-weight:800; letter-spacing:.2px; }
+    .danger{ background: rgba(255,80,80,.16); border-color: rgba(255,80,80,.22); }
+    .done{
+      text-decoration: line-through;
+      opacity:.6;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hud">
-      <div class="pill">
-        <div>Score: <span id="score">0</span></div>
-        <div>Best: <span id="best">0</span></div>
-      </div>
+  <div class="app">
+    <header>
+      <div class="title">📌 Mi Página Diaria</div>
+      <div class="pill" id="today"></div>
+    </header>
 
-      <div class="pill">
-        <small>Move: <span class="kbd">WASD</span> / <span class="kbd">↑↓←→</span> · Dash: <span class="kbd">Shift</span></small>
-      </div>
+    <div class="grid">
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <b>Notas del día</b>
+          <span class="muted" id="noteStatus">Guardado</span>
+        </div>
+        <p class="muted" style="margin:8px 0 10px;">Se guarda automático en este navegador.</p>
+        <textarea id="notes" placeholder="Escribe tus notas aquí..."></textarea>
+        <div class="row" style="margin-top:10px; justify-content:flex-end;">
+          <button class="btn danger" id="clearNotes">Borrar notas</button>
+        </div>
+      </section>
 
-      <button class="btn" id="btnRestart">Reiniciar</button>
-    </div>
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <b>Tareas</b>
+          <span class="muted"><span id="count">0</span> pendientes</span>
+        </div>
 
-    <canvas id="game" width="960" height="540"></canvas>
+        <div class="row" style="margin-top:10px;">
+          <input id="taskInput" placeholder="Nueva tarea..." />
+          <button class="btn" id="addTask">Agregar</button>
+        </div>
 
-    <div class="hint">
-      <div>Objetivo: esquiva los orbes. La dificultad sube con el tiempo.</div>
-      <div>Tip: usa Dash (Shift) para salir de apuros (tiene cooldown).</div>
-    </div>
-  </div>
+        <ul id="taskList"></ul>
 
-  <div class="overlay" id="overlay">
-    <div class="card">
-      <h2 id="ovTitle">Neon Dodge</h2>
-      <p id="ovText">Presiona <span class="kbd">Espacio</span> para comenzar.</p>
-      <div class="row">
-        <button class="btn" id="btnPlay">Jugar</button>
-        <button class="btn" id="btnClose">Cerrar</button>
-      </div>
-      <p style="margin-top:10px; opacity:.75; font-size:13px;">
-        Controles: <span class="kbd">WASD</span> o flechas · Dash: <span class="kbd">Shift</span> · Pausa: <span class="kbd">P</span>
-      </p>
+        <div class="row" style="justify-content:flex-end;">
+          <button class="btn danger" id="clearDone">Borrar completadas</button>
+        </div>
+      </section>
     </div>
   </div>
 
 <script>
 (() => {
-  const canvas = document.getElementById("game");
-  const ctx = canvas.getContext("2d");
+  const $today = document.getElementById("today");
+  const $notes = document.getElementById("notes");
+  const $noteStatus = document.getElementById("noteStatus");
 
-  const $score = document.getElementById("score");
-  const $best  = document.getElementById("best");
-  const $ov    = document.getElementById("overlay");
-  const $ovTitle = document.getElementById("ovTitle");
-  const $ovText  = document.getElementById("ovText");
-  const $btnPlay = document.getElementById("btnPlay");
-  const $btnClose = document.getElementById("btnClose");
-  const $btnRestart = document.getElementById("btnRestart");
+  const $taskInput = document.getElementById("taskInput");
+  const $addTask = document.getElementById("addTask");
+  const $taskList = document.getElementById("taskList");
+  const $count = document.getElementById("count");
+  const $clearNotes = document.getElementById("clearNotes");
+  const $clearDone = document.getElementById("clearDone");
 
-  const W = () => canvas.width;
-  const H = () => canvas.height;
+  const NOTES_KEY = "daily_notes_v1";
+  const TASKS_KEY = "daily_tasks_v1";
 
-  // ---- Util
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const rand = (a, b) => a + Math.random() * (b - a);
-  const dist2 = (ax, ay, bx, by) => {
-    const dx = ax - bx, dy = ay - by;
-    return dx*dx + dy*dy;
-  };
+  const fmt = new Intl.DateTimeFormat("es-CO", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+  $today.textContent = fmt.format(new Date());
 
-  // ---- Storage
-  const BEST_KEY = "neon_dodge_best";
-  const getBest = () => Number(localStorage.getItem(BEST_KEY) || 0);
-  const setBest = (v) => localStorage.setItem(BEST_KEY, String(v));
+  // Notes
+  $notes.value = localStorage.getItem(NOTES_KEY) || "";
+  let noteTimer = null;
 
-  $best.textContent = getBest();
-
-  // ---- Game state
-  let running = false;
-  let paused = false;
-  let tPrev = 0;
-
-  const keys = new Set();
-
-  const player = {
-    x: 120, y: 270,
-    r: 14,
-    speed: 280,          // px/s
-    dashSpeed: 720,      // px/s during dash
-    dashTime: 0.12,      // seconds
-    dashCooldown: 0.85,  // seconds
-    dashLeft: 0,         // remaining dash time
-    dashCdLeft: 0,       // remaining cooldown
-    vx: 0, vy: 0
-  };
-
-  const bullets = []; // (not used now, reserved for upgrades)
-  const orbs = [];
-  let score = 0;
-  let timeAlive = 0;
-
-  function reset() {
-    running = false;
-    paused = false;
-    tPrev = 0;
-    score = 0;
-    timeAlive = 0;
-
-    player.x = 120;
-    player.y = H()/2;
-    player.dashLeft = 0;
-    player.dashCdLeft = 0;
-
-    orbs.length = 0;
-
-    // start with a few orbs
-    for (let i=0; i<4; i++) spawnOrb();
-    $score.textContent = "0";
-  }
-
-  function showOverlay(title, text) {
-    $ovTitle.textContent = title;
-    $ovText.innerHTML = text;
-    $ov.style.display = "grid";
-  }
-  function hideOverlay() { $ov.style.display = "none"; }
-
-  function start() {
-    if (!running) {
-      running = true;
-      paused = false;
-      tPrev = performance.now();
-      requestAnimationFrame(loop);
-    }
-  }
-
-  function gameOver() {
-    running = false;
-    const best = getBest();
-    if (score > best) {
-      setBest(score);
-      $best.textContent = score;
-    }
-    showOverlay("Game Over", `Tu score: <span class="kbd">${score}</span> · Presiona <span class="kbd">Espacio</span> para reintentar.`);
-  }
-
-  function spawnOrb() {
-    // Spawn at edges, moving inward
-    const edge = Math.floor(rand(0, 4)); // 0 top,1 right,2 bottom,3 left
-    let x,y;
-    if (edge === 0) { x = rand(0, W()); y = -20; }
-    if (edge === 1) { x = W()+20; y = rand(0, H()); }
-    if (edge === 2) { x = rand(0, W()); y = H()+20; }
-    if (edge === 3) { x = -20; y = rand(0, H()); }
-
-    // Difficulty scaling
-    const baseSpeed = 130;
-    const extra = Math.min(260, timeAlive * 9); // grows over time
-    const sp = baseSpeed + extra + rand(-20, 30);
-
-    // Aim roughly towards player with some noise
-    const angle = Math.atan2((player.y - y) + rand(-60,60), (player.x - x) + rand(-60,60));
-    const vx = Math.cos(angle) * sp;
-    const vy = Math.sin(angle) * sp;
-
-    orbs.push({
-      x, y,
-      r: rand(10, 18),
-      vx, vy,
-      wob: rand(0, Math.PI*2),
-      hue: rand(170, 310)
-    });
-  }
-
-  function update(dt) {
-    if (paused) return;
-
-    timeAlive += dt;
-
-    // Score rises with survival time
-    score = Math.floor(timeAlive * 10);
-    $score.textContent = String(score);
-
-    // Gradually add more orbs
-    const targetCount = 4 + Math.floor(timeAlive / 6); // +1 every 6s
-    while (orbs.length < Math.min(18, targetCount)) spawnOrb();
-
-    // Movement input
-    let ax = 0, ay = 0;
-    if (keys.has("ArrowLeft") || keys.has("a")) ax -= 1;
-    if (keys.has("ArrowRight") || keys.has("d")) ax += 1;
-    if (keys.has("ArrowUp") || keys.has("w")) ay -= 1;
-    if (keys.has("ArrowDown") || keys.has("s")) ay += 1;
-
-    // Normalize diagonal
-    if (ax !== 0 || ay !== 0) {
-      const len = Math.hypot(ax, ay);
-      ax /= len; ay /= len;
-    }
-
-    // Dash logic
-    if (player.dashCdLeft > 0) player.dashCdLeft -= dt;
-    if (player.dashLeft > 0) player.dashLeft -= dt;
-
-    const isDashing = player.dashLeft > 0;
-    const sp = isDashing ? player.dashSpeed : player.speed;
-
-    player.vx = ax * sp;
-    player.vy = ay * sp;
-
-    player.x += player.vx * dt;
-    player.y += player.vy * dt;
-
-    // Clamp inside arena
-    player.x = clamp(player.x, player.r, W() - player.r);
-    player.y = clamp(player.y, player.r, H() - player.r);
-
-    // Update orbs
-    for (const o of orbs) {
-      o.wob += dt * 2.1;
-      // tiny curve to look alive
-      const curve = Math.sin(o.wob) * 22;
-      const ang = Math.atan2(o.vy, o.vx) + (curve * Math.PI / 180);
-
-      const sp2 = Math.hypot(o.vx, o.vy);
-      o.vx = Math.cos(ang) * sp2;
-      o.vy = Math.sin(ang) * sp2;
-
-      o.x += o.vx * dt;
-      o.y += o.vy * dt;
-
-      // Wrap around (respawn on exit)
-      if (o.x < -60 || o.x > W()+60 || o.y < -60 || o.y > H()+60) {
-        // respawn as a fresh orb
-        o.x = 0; o.y = 0; o.vx = 0; o.vy = 0;
-        Object.assign(o, (() => {
-          const oldR = o.r;
-          const tmp = [];
-          // hack: reuse spawnOrb logic by creating a new object
-          spawnOrb();
-          const n = orbs.pop();
-          // keep array length stable: overwrite current
-          return n;
-        })());
-      }
-
-      // Collision (player vs orb)
-      const rr = (player.r + o.r);
-      if (dist2(player.x, player.y, o.x, o.y) <= rr*rr) {
-        gameOver();
-        return;
-      }
-    }
-  }
-
-  function draw() {
-    // background grid glow
-    ctx.clearRect(0,0,W(),H());
-
-    // subtle stars
-    ctx.save();
-    ctx.globalAlpha = 0.08;
-    for (let i=0; i<90; i++){
-      const x = (i*97) % W();
-      const y = (i*53) % H();
-      ctx.fillRect(x, y, 2, 2);
-    }
-    ctx.restore();
-
-    // arena vignette
-    const g = ctx.createRadialGradient(W()*0.5, H()*0.45, 10, W()*0.5, H()*0.5, Math.max(W(),H())*0.65);
-    g.addColorStop(0, "rgba(120,120,255,0.08)");
-    g.addColorStop(1, "rgba(0,0,0,0.55)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0,0,W(),H());
-
-    // orbs
-    for (const o of orbs) {
-      ctx.save();
-      ctx.shadowBlur = 20;
-      ctx.shadowColor = `hsla(${o.hue}, 90%, 65%, 0.65)`;
-      ctx.fillStyle = `hsla(${o.hue}, 95%, 65%, 0.95)`;
-      ctx.beginPath();
-      ctx.arc(o.x, o.y, o.r, 0, Math.PI*2);
-      ctx.fill();
-
-      // inner shine
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(255,255,255,0.22)";
-      ctx.beginPath();
-      ctx.arc(o.x - o.r*0.25, o.y - o.r*0.25, o.r*0.45, 0, Math.PI*2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // player
-    const isDashing = player.dashLeft > 0;
-    ctx.save();
-    ctx.shadowBlur = 22;
-    ctx.shadowColor = isDashing ? "rgba(80,255,220,0.9)" : "rgba(120,180,255,0.9)";
-    ctx.fillStyle = isDashing ? "rgba(80,255,220,0.95)" : "rgba(140,190,255,0.95)";
-    ctx.beginPath();
-    ctx.arc(player.x, player.y, player.r, 0, Math.PI*2);
-    ctx.fill();
-
-    // dash cooldown ring
-    if (player.dashCdLeft > 0) {
-      const ratio = clamp(1 - (player.dashCdLeft / player.dashCooldown), 0, 1);
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(player.x, player.y, player.r + 10, -Math.PI/2, -Math.PI/2 + ratio * Math.PI*2);
-      ctx.stroke();
-    } else {
-      ctx.strokeStyle = "rgba(80,255,220,0.35)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(player.x, player.y, player.r + 10, 0, Math.PI*2);
-      ctx.stroke();
-    }
-
-    // pause label
-    if (paused) {
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.font = "700 32px system-ui, -apple-system, Segoe UI, Roboto, Arial";
-      ctx.textAlign = "center";
-      ctx.fillText("PAUSA", W()/2, H()/2);
-    }
-    ctx.restore();
-  }
-
-  function loop(tNow) {
-    if (!running) return;
-    const dt = Math.min(0.033, (tNow - tPrev) / 1000); // cap dt
-    tPrev = tNow;
-
-    update(dt);
-    draw();
-
-    if (running) requestAnimationFrame(loop);
-  }
-
-  // ---- Input
-  document.addEventListener("keydown", (e) => {
-    const k = e.key;
-
-    // prevent scrolling with arrows/space
-    if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k)) e.preventDefault();
-
-    // normalize letters
-    const lower = k.length === 1 ? k.toLowerCase() : k;
-    keys.add(lower);
-
-    if (lower === "p") paused = !paused;
-
-    // Start / Restart with Space
-    if (k === " ") {
-      if (!running) {
-        hideOverlay();
-        reset();
-        start();
-      } else if (!paused && !running) {
-        // not used
-      }
-    }
-
-    // Dash (Shift)
-    if ((k === "Shift") && player.dashCdLeft <= 0 && player.dashLeft <= 0 && running && !paused) {
-      // Only dash if moving
-      const moving = (keys.has("arrowleft") || keys.has("arrowright") || keys.has("arrowup") || keys.has("arrowdown")
-        || keys.has("a") || keys.has("d") || keys.has("w") || keys.has("s"));
-      if (moving) {
-        player.dashLeft = player.dashTime;
-        player.dashCdLeft = player.dashCooldown;
-      }
-    }
+  function setStatus(txt){ $noteStatus.textContent = txt; }
+  $notes.addEventListener("input", () => {
+    setStatus("Guardando...");
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => {
+      localStorage.setItem(NOTES_KEY, $notes.value);
+      setStatus("Guardado");
+    }, 300);
   });
 
-  document.addEventListener("keyup", (e) => {
-    const k = e.key;
-    const lower = k.length === 1 ? k.toLowerCase() : k;
-    keys.delete(lower);
+  $clearNotes.addEventListener("click", () => {
+    if (!confirm("¿Borrar todas las notas?")) return;
+    $notes.value = "";
+    localStorage.setItem(NOTES_KEY, "");
+    setStatus("Guardado");
   });
 
-  // Buttons
-  $btnRestart.addEventListener("click", () => {
-    hideOverlay();
-    reset();
-    start();
+  // Tasks
+  let tasks = [];
+  try { tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || "[]"); } catch { tasks = []; }
+
+  function saveTasks(){ localStorage.setItem(TASKS_KEY, JSON.stringify(tasks)); }
+  function pendingCount(){ return tasks.filter(t => !t.done).length; }
+
+  function render(){
+    $taskList.innerHTML = "";
+    for (const t of tasks) {
+      const li = document.createElement("li");
+
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = t.done;
+      chk.addEventListener("change", () => {
+        t.done = chk.checked;
+        saveTasks();
+        render();
+      });
+
+      const text = document.createElement("div");
+      text.style.flex = "1";
+      text.textContent = t.text;
+      if (t.done) text.classList.add("done");
+
+      const del = document.createElement("button");
+      del.className = "btn danger";
+      del.textContent = "Eliminar";
+      del.addEventListener("click", () => {
+        tasks = tasks.filter(x => x.id !== t.id);
+        saveTasks();
+        render();
+      });
+
+      li.appendChild(chk);
+      li.appendChild(text);
+      li.appendChild(del);
+      $taskList.appendChild(li);
+    }
+    $count.textContent = String(pendingCount());
+  }
+
+  function add(){
+    const v = $taskInput.value.trim();
+    if (!v) return;
+    tasks.unshift({ id: crypto.randomUUID(), text: v, done:false });
+    $taskInput.value = "";
+    saveTasks();
+    render();
+  }
+
+  $addTask.addEventListener("click", add);
+  $taskInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") add();
   });
 
-  $btnPlay.addEventListener("click", () => {
-    hideOverlay();
-    reset();
-    start();
+  $clearDone.addEventListener("click", () => {
+    tasks = tasks.filter(t => !t.done);
+    saveTasks();
+    render();
   });
 
-  $btnClose.addEventListener("click", () => {
-    hideOverlay();
-  });
-
-  // Boot
-  reset();
-  showOverlay("Neon Dodge", `Presiona <span class="kbd">Espacio</span> o dale a <b>Jugar</b>.`);
+  render();
 })();
 </script>
 </body>
