@@ -7,55 +7,125 @@
   <style>
     :root{ color-scheme: dark; }
     body{
-      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: radial-gradient(900px 500px at 50% 20%, #1a1a2e, #050510);
-      color:#fff; display:grid; place-items:center; padding:18px;
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1100px 600px at 50% 18%, #22224a, #070714);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      padding:18px;
     }
-    .app{ width:min(900px, 96vw); }
-    header{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .app{ width:min(980px, 96vw); }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:950; letter-spacing:.2px;
+      font-size:20px;
+    }
+    .dot{ width:12px; height:12px; border-radius:999px; background:#7cffc9; box-shadow: 0 0 18px rgba(124,255,201,.75); }
     .pill{
-      padding:8px 12px; border:1px solid rgba(255,255,255,.14); border-radius:999px;
-      background: rgba(10,10,20,.55); backdrop-filter: blur(8px); opacity:.95;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      background: rgba(10,10,20,.55);
+      backdrop-filter: blur(8px);
+      opacity:.95;
+      font-weight:650;
     }
-    .grid{ display:grid; grid-template-columns: 1.05fr .95fr; gap:12px; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:12px;
+    }
     @media (max-width: 860px){ .grid{ grid-template-columns:1fr; } }
+
     .card{
-      background: rgba(10,10,20,.75); border: 1px solid rgba(255,255,255,.14);
-      border-radius:18px; padding:14px; box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      background: rgba(10,10,20,.78);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      padding:14px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
     }
+    .title{ font-size:18px; font-weight:900; margin:0 0 8px; }
+    .muted{ opacity:.75; }
     input, button{
-      width:100%; box-sizing:border-box; border-radius:12px;
-      border:1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08);
-      color:#fff; padding:10px 12px; outline:none;
+      width:100%;
+      box-sizing:border-box;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      color:#fff;
+      padding:10px 12px;
+      outline:none;
+      font-weight:650;
     }
-    button{ cursor:pointer; font-weight:800; }
+    button{ cursor:pointer; font-weight:900; }
     button:active{ transform: scale(.99); }
     .row{ display:flex; gap:10px; }
-    .row > * { flex:1; }
+    .row > *{ flex:1; }
+    .ok{ background: rgba(80,255,200,.12); border-color: rgba(80,255,200,.22); }
+    .danger{ background: rgba(255,80,80,.14); border-color: rgba(255,80,80,.22); }
+
+    .statbox{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 12px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      margin:10px 0 0;
+    }
+    .big{ font-size:24px; font-weight:950; }
     ul{ list-style:none; padding:0; margin:12px 0 0; }
     li{
       display:flex; align-items:center; justify-content:space-between; gap:10px;
-      padding:10px 10px; border:1px solid rgba(255,255,255,.12);
-      border-radius:14px; background: rgba(255,255,255,.06); margin-bottom:10px;
+      padding:10px 10px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      background: rgba(255,255,255,.06);
+      margin-bottom:10px;
     }
-    .tag{ padding:4px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14); opacity:.9; }
-    .muted{ opacity:.75; }
-    .big{ font-size:22px; font-weight:900; letter-spacing:.2px; }
-    .danger{ background: rgba(255,80,80,.14); border-color: rgba(255,80,80,.22); }
-    .ok{ background: rgba(80,255,200,.10); border-color: rgba(80,255,200,.18); }
+    .tag{
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      opacity:.9;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .me{ border-color: rgba(124,255,201,.35); background: rgba(124,255,201,.10); }
+    .now{ border-color: rgba(255,210,110,.35); background: rgba(255,210,110,.10); }
+    .qrbox{
+      display:grid; place-items:center;
+      padding:12px;
+      border-radius:18px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.04);
+      margin-top:10px;
+    }
+    .sep{ height:1px; background: rgba(255,255,255,.12); margin:12px 0; }
+    .hidden{ display:none !important; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <div class="big">TurnoLive</div>
+      <div class="brand"><span class="dot"></span> TurnoLive</div>
       <div class="pill">Estado: <span id="status">Conectando…</span></div>
     </header>
 
     <div class="grid">
-      <section class="card">
-        <div class="muted">Cliente</div>
-        <h2 style="margin:6px 0 10px;">Toma tu turno (en vivo)</h2>
+      <!-- CLIENTE -->
+      <section class="card" id="clientCard">
+        <div class="title">Cliente</div>
+        <div class="muted">Toma turno y mira tu posición en vivo.</div>
+
+        <div class="sep"></div>
 
         <input id="name" placeholder="Tu nombre (ej: Iguel)" />
         <div class="row" style="margin-top:10px;">
@@ -63,70 +133,135 @@
           <button id="btnLeave" class="danger">Salir</button>
         </div>
 
-        <p class="muted" style="margin:10px 0 0;">
-          Tip: si estás en el celular, guarda esta página en pantalla de inicio.
-        </p>
+        <div class="statbox">
+          <div>
+            <div class="muted">Ahora atendiendo</div>
+            <div class="big" id="nowServing">—</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="muted">Tu turno</div>
+            <div class="big" id="myTurn">—</div>
+          </div>
+        </div>
+
+        <div class="statbox">
+          <div class="muted">En espera</div>
+          <div class="big" id="count">0</div>
+        </div>
 
         <h3 style="margin:14px 0 8px;">Fila actual</h3>
-        <div class="pill">Tu turno: <b id="myTurn">—</b> · En espera: <b id="count">0</b></div>
         <ul id="list"></ul>
       </section>
 
+      <!-- PANEL DERECHO: QR / ADMIN -->
       <section class="card">
-        <div class="muted">Admin (negocio)</div>
-        <h2 style="margin:6px 0 10px;">Control de turnos</h2>
+        <div class="title" id="rightTitle">Comparte con QR</div>
+        <div class="muted" id="rightSubtitle">Escanean y entran a la fila.</div>
 
-        <p class="muted" style="margin:0 0 10px;">
-          (Esto lo usaría el dueño desde su celular. Luego lo podemos proteger con clave.)
-        </p>
-
-        <div class="row">
-          <button id="btnNext" class="ok">Atender siguiente</button>
-          <button id="btnClear" class="danger">Vaciar fila</button>
+        <div class="qrbox">
+          <div id="qrcode"></div>
+          <div class="muted" style="margin-top:8px; text-align:center;">
+            ID: <b id="qid"></b>
+          </div>
         </div>
 
-        <p class="muted" style="margin-top:10px;">
-          Tu link/QR sería el mismo. Los clientes solo usan “Entrar a la fila”.
-        </p>
+        <div class="sep"></div>
 
-        <div class="pill">ID de la fila: <b id="qid"></b></div>
+        <div id="adminGate">
+          <div class="title">Dueño (admin)</div>
+          <div class="muted">Entra con clave para controlar la fila.</div>
+          <input id="adminKeyInput" placeholder="Clave del dueño" style="margin-top:10px;" />
+          <button id="btnAdminLogin" class="ok" style="margin-top:10px;">Entrar al panel</button>
+          <div class="muted" style="margin-top:10px; font-size:13px;">
+            Para abrir modo admin: agrega <b>?admin=1</b> al final del link.
+          </div>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+          <div class="title">Panel del dueño</div>
+          <div class="muted">Controla turnos en vivo (solo tú).</div>
+
+          <div class="sep"></div>
+
+          <div class="row">
+            <button id="btnNext" class="ok">Atender siguiente</button>
+            <button id="btnClear" class="danger">Vaciar fila</button>
+          </div>
+
+          <button id="btnLogout" style="margin-top:10px;">Salir del admin</button>
+
+          <div class="muted" style="margin-top:10px; font-size:13px;">
+            Sugerencia: imprime el QR y pégalo en el negocio.
+          </div>
+        </div>
+
       </section>
     </div>
   </div>
 
+  <!-- QR lib -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <!-- Firebase (CDN) -->
   <script type="module">
-    // 1) Cambia esto por el "ID" del negocio:
+    // ========= CONFIGURA ESTO =========
     const QUEUE_ID = "demo-negocio-1";
+    const ADMIN_KEY = "1234"; // cámbiala: una clave fuerte (ej: "Zk9!pR3-2026")
 
-    // 2) Pega tu firebaseConfig aquí (Firebase > Project settings > Your apps > Config):
     const firebaseConfig = {
-      // apiKey: "…",
-      // authDomain: "…",
-      // projectId: "…",
-      // storageBucket: "…",
-      // messagingSenderId: "…",
-      // appId: "…"
+      // Pega aquí tu config real de Firebase:
+      // apiKey: "...",
+      // authDomain: "...",
+      // projectId: "...",
+      // storageBucket: "...",
+      // messagingSenderId: "...",
+      // appId: "..."
     };
+    // ================================
 
-    // --- Imports
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import {
       getFirestore, collection, doc, setDoc, deleteDoc, getDoc,
-      onSnapshot, query, orderBy, serverTimestamp, writeBatch, getDocs
+      onSnapshot, query, orderBy, serverTimestamp, writeBatch, getDocs, updateDoc
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
     const $ = (id) => document.getElementById(id);
 
     $("qid").textContent = QUEUE_ID;
 
-    // --- Guardar “mi ticket” en el navegador
+    // Modo admin si URL tiene ?admin=1
+    const isAdminUrl = new URLSearchParams(location.search).get("admin") === "1";
+
+    // Generar QR (siempre apunta al modo cliente, sin ?admin=1)
+    const clientUrl = location.origin + location.pathname; // limpio (sin params)
+    new QRCode(document.getElementById("qrcode"), {
+      text: clientUrl,
+      width: 180,
+      height: 180
+    });
+
+    // UI gate
+    if (!isAdminUrl) {
+      $("adminGate").classList.add("hidden");
+      // si no es admin URL, no mostramos panel de admin
+      $("adminPanel").classList.add("hidden");
+    } else {
+      $("rightTitle").textContent = "Modo admin";
+      $("rightSubtitle").textContent = "Acceso del dueño (con clave).";
+    }
+
+    // Storage “mi ticket”
     const MY_KEY = "turnolive_my_ticket_" + QUEUE_ID;
     const getMyId = () => localStorage.getItem(MY_KEY);
     const setMyId = (v) => localStorage.setItem(MY_KEY, v);
     const clearMyId = () => localStorage.removeItem(MY_KEY);
 
-    // --- Init
+    // Simple “sesión admin” local
+    const ADMIN_SESSION = "turnolive_admin_ok_" + QUEUE_ID;
+    const isAdminSession = () => localStorage.getItem(ADMIN_SESSION) === "1";
+    const setAdminSession = (v) => localStorage.setItem(ADMIN_SESSION, v ? "1" : "0");
+
+    // Init Firebase
     let app, db;
     try {
       app = initializeApp(firebaseConfig);
@@ -134,68 +269,82 @@
       $("status").textContent = "Conectado";
     } catch (e) {
       $("status").textContent = "Falta configurar Firebase";
-      console.error(e);
-      alert("Falta pegar tu firebaseConfig. Ve a Firebase > Project settings > Web app config.");
+      alert("No pegaste el firebaseConfig. Ve a Firebase > Project settings > Web app config y pégalo en index.html.");
+      throw e;
     }
 
+    const queueDoc = doc(db, "queues", QUEUE_ID);
     const ticketsCol = collection(db, "queues", QUEUE_ID, "tickets");
+    const ticketsQuery = query(ticketsCol, orderBy("createdAtMs", "asc"));
 
-    // --- Realtime render
-    const q = query(ticketsCol, orderBy("createdAt", "asc"));
-    onSnapshot(q, (snap) => {
+    // Asegurar doc base de cola (con nowServing)
+    const base = await getDoc(queueDoc);
+    if (!base.exists()) {
+      await setDoc(queueDoc, { nowServing: 0, updatedAt: serverTimestamp() });
+    }
+
+    // Realtime: cola y “nowServing”
+    onSnapshot(queueDoc, (snap) => {
+      const data = snap.data() || {};
+      $("nowServing").textContent = String(data.nowServing ?? 0);
+    });
+
+    // Realtime: tickets
+    onSnapshot(ticketsQuery, (snap) => {
       const items = [];
       snap.forEach(d => items.push({ id: d.id, ...d.data() }));
 
       $("count").textContent = String(items.length);
 
-      // my turn
       const myId = getMyId();
       const myIndex = myId ? items.findIndex(x => x.id === myId) : -1;
+
+      // Turno visible: si nowServing=3, el siguiente que atienden es 4, etc.
+      // Aquí mostramos posición en la fila (1..n) como “mi turno”.
       $("myTurn").textContent = myIndex >= 0 ? String(myIndex + 1) : "—";
 
-      // list
       const ul = $("list");
       ul.innerHTML = "";
+
       items.forEach((t, idx) => {
         const li = document.createElement("li");
+        if (t.id === myId) li.classList.add("me");
+
         const left = document.createElement("div");
         left.innerHTML = `<b>#${idx+1}</b> <span class="muted">${escapeHtml(t.name || "Sin nombre")}</span>`;
+
         const right = document.createElement("span");
         right.className = "tag";
         right.textContent = (t.id === myId) ? "TÚ" : "EN ESPERA";
+
         li.appendChild(left);
         li.appendChild(right);
         ul.appendChild(li);
       });
-    }, (err) => {
-      console.error(err);
-      $("status").textContent = "Error";
     });
 
-    // --- Actions: Join
+    // Cliente: entrar
     $("btnJoin").addEventListener("click", async () => {
       const name = $("name").value.trim();
       if (!name) return alert("Escribe tu nombre.");
 
-      // If already in queue, do nothing
       const existing = getMyId();
       if (existing) {
         const d = await getDoc(doc(ticketsCol, existing));
         if (d.exists()) return alert("Ya estás en la fila.");
-        // if not exists anymore, continue and recreate
       }
 
-      // Create a ticket id
       const id = crypto.randomUUID();
       await setDoc(doc(ticketsCol, id), {
         name,
-        createdAt: serverTimestamp()
+        createdAt: serverTimestamp(),
+        createdAtMs: Date.now() // clave para ordenar bien desde el primer milisegundo
       });
       setMyId(id);
       alert("Listo: ya estás en la fila ✅");
     });
 
-    // --- Actions: Leave
+    // Cliente: salir
     $("btnLeave").addEventListener("click", async () => {
       const myId = getMyId();
       if (!myId) return alert("No estás en la fila.");
@@ -204,22 +353,51 @@
       alert("Saliste de la fila.");
     });
 
-    // --- Admin: Next (remove first ticket)
-    $("btnNext").addEventListener("click", async () => {
-      const snap = await getDocs(q);
-      const first = snap.docs[0];
-      if (!first) return alert("No hay nadie en la fila.");
-      await deleteDoc(doc(ticketsCol, first.id));
+    // Admin login
+    function syncAdminUI() {
+      if (!isAdminUrl) return;
+      const ok = isAdminSession();
+      $("adminGate").classList.toggle("hidden", ok);
+      $("adminPanel").classList.toggle("hidden", !ok);
+    }
+
+    $("btnAdminLogin")?.addEventListener("click", () => {
+      const k = $("adminKeyInput").value.trim();
+      if (k !== ADMIN_KEY) return alert("Clave incorrecta.");
+      setAdminSession(true);
+      syncAdminUI();
     });
 
-    // --- Admin: Clear
-    $("btnClear").addEventListener("click", async () => {
+    $("btnLogout")?.addEventListener("click", () => {
+      setAdminSession(false);
+      syncAdminUI();
+    });
+
+    // Admin actions (solo si está logueado localmente)
+    $("btnNext")?.addEventListener("click", async () => {
+      if (!isAdminSession()) return alert("No autorizado.");
+      const snap = await getDocs(ticketsQuery);
+      const first = snap.docs[0];
+      if (!first) return alert("No hay nadie en la fila.");
+      await deleteDoc(first.ref);
+
+      // sumar nowServing
+      const qd = await getDoc(queueDoc);
+      const now = (qd.data()?.nowServing ?? 0) + 1;
+      await updateDoc(queueDoc, { nowServing: now, updatedAt: serverTimestamp() });
+    });
+
+    $("btnClear")?.addEventListener("click", async () => {
+      if (!isAdminSession()) return alert("No autorizado.");
       if (!confirm("¿Vaciar toda la fila?")) return;
-      const snap = await getDocs(q);
+      const snap = await getDocs(ticketsQuery);
       const batch = writeBatch(db);
       snap.docs.forEach(d => batch.delete(d.ref));
+      batch.update(queueDoc, { nowServing: 0, updatedAt: serverTimestamp() });
       await batch.commit();
     });
+
+    syncAdminUI();
 
     function escapeHtml(str){
       return String(str).replace(/[&<>"']/g, s => ({
