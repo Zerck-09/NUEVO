@@ -2,238 +2,230 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Mi Página Diaria</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>TurnoLive</title>
   <style>
     :root{ color-scheme: dark; }
     body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
       background: radial-gradient(900px 500px at 50% 20%, #1a1a2e, #050510);
-      color:#fff;
-      display:grid;
-      place-items:center;
-      padding:18px;
+      color:#fff; display:grid; place-items:center; padding:18px;
     }
-    .app{ width:min(980px, 96vw); }
-    header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      margin-bottom:12px;
-    }
-    .card{
-      background: rgba(10,10,20,.7);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius:18px;
-      padding:14px;
-      box-shadow: 0 18px 60px rgba(0,0,0,.55);
-      backdrop-filter: blur(8px);
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap:12px;
-    }
-    @media (max-width: 860px){
-      .grid{ grid-template-columns: 1fr; }
-    }
-    input, textarea{
-      width:100%;
-      box-sizing:border-box;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.08);
-      color:#fff;
-      padding:10px 12px;
-      outline:none;
-    }
-    textarea{ min-height: 220px; resize: vertical; }
-    .row{ display:flex; gap:10px; align-items:center; }
-    .btn{
-      cursor:pointer;
-      border:1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.10);
-      color:#fff;
-      padding:10px 12px;
-      border-radius:12px;
-      font-weight:650;
-    }
-    .btn:active{ transform: scale(.99); }
-    ul{ list-style:none; padding:0; margin:10px 0 0; }
-    li{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      padding:10px 10px;
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:14px;
-      background: rgba(255,255,255,.06);
-      margin-bottom:10px;
-    }
+    .app{ width:min(900px, 96vw); }
+    header{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
     .pill{
-      padding:6px 10px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(10,10,20,.55);
-      border-radius:999px;
-      opacity:.9;
-      font-size:13px;
+      padding:8px 12px; border:1px solid rgba(255,255,255,.14); border-radius:999px;
+      background: rgba(10,10,20,.55); backdrop-filter: blur(8px); opacity:.95;
     }
+    .grid{ display:grid; grid-template-columns: 1.05fr .95fr; gap:12px; }
+    @media (max-width: 860px){ .grid{ grid-template-columns:1fr; } }
+    .card{
+      background: rgba(10,10,20,.75); border: 1px solid rgba(255,255,255,.14);
+      border-radius:18px; padding:14px; box-shadow: 0 18px 60px rgba(0,0,0,.55);
+    }
+    input, button{
+      width:100%; box-sizing:border-box; border-radius:12px;
+      border:1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08);
+      color:#fff; padding:10px 12px; outline:none;
+    }
+    button{ cursor:pointer; font-weight:800; }
+    button:active{ transform: scale(.99); }
+    .row{ display:flex; gap:10px; }
+    .row > * { flex:1; }
+    ul{ list-style:none; padding:0; margin:12px 0 0; }
+    li{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 10px; border:1px solid rgba(255,255,255,.12);
+      border-radius:14px; background: rgba(255,255,255,.06); margin-bottom:10px;
+    }
+    .tag{ padding:4px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.14); opacity:.9; }
     .muted{ opacity:.75; }
-    .title{ font-size:20px; font-weight:800; letter-spacing:.2px; }
-    .danger{ background: rgba(255,80,80,.16); border-color: rgba(255,80,80,.22); }
-    .done{
-      text-decoration: line-through;
-      opacity:.6;
-    }
+    .big{ font-size:22px; font-weight:900; letter-spacing:.2px; }
+    .danger{ background: rgba(255,80,80,.14); border-color: rgba(255,80,80,.22); }
+    .ok{ background: rgba(80,255,200,.10); border-color: rgba(80,255,200,.18); }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <div class="title">📌 Mi Página Diaria</div>
-      <div class="pill" id="today"></div>
+      <div class="big">TurnoLive</div>
+      <div class="pill">Estado: <span id="status">Conectando…</span></div>
     </header>
 
     <div class="grid">
       <section class="card">
-        <div class="row" style="justify-content:space-between;">
-          <b>Notas del día</b>
-          <span class="muted" id="noteStatus">Guardado</span>
+        <div class="muted">Cliente</div>
+        <h2 style="margin:6px 0 10px;">Toma tu turno (en vivo)</h2>
+
+        <input id="name" placeholder="Tu nombre (ej: Iguel)" />
+        <div class="row" style="margin-top:10px;">
+          <button id="btnJoin" class="ok">Entrar a la fila</button>
+          <button id="btnLeave" class="danger">Salir</button>
         </div>
-        <p class="muted" style="margin:8px 0 10px;">Se guarda automático en este navegador.</p>
-        <textarea id="notes" placeholder="Escribe tus notas aquí..."></textarea>
-        <div class="row" style="margin-top:10px; justify-content:flex-end;">
-          <button class="btn danger" id="clearNotes">Borrar notas</button>
-        </div>
+
+        <p class="muted" style="margin:10px 0 0;">
+          Tip: si estás en el celular, guarda esta página en pantalla de inicio.
+        </p>
+
+        <h3 style="margin:14px 0 8px;">Fila actual</h3>
+        <div class="pill">Tu turno: <b id="myTurn">—</b> · En espera: <b id="count">0</b></div>
+        <ul id="list"></ul>
       </section>
 
       <section class="card">
-        <div class="row" style="justify-content:space-between;">
-          <b>Tareas</b>
-          <span class="muted"><span id="count">0</span> pendientes</span>
+        <div class="muted">Admin (negocio)</div>
+        <h2 style="margin:6px 0 10px;">Control de turnos</h2>
+
+        <p class="muted" style="margin:0 0 10px;">
+          (Esto lo usaría el dueño desde su celular. Luego lo podemos proteger con clave.)
+        </p>
+
+        <div class="row">
+          <button id="btnNext" class="ok">Atender siguiente</button>
+          <button id="btnClear" class="danger">Vaciar fila</button>
         </div>
 
-        <div class="row" style="margin-top:10px;">
-          <input id="taskInput" placeholder="Nueva tarea..." />
-          <button class="btn" id="addTask">Agregar</button>
-        </div>
+        <p class="muted" style="margin-top:10px;">
+          Tu link/QR sería el mismo. Los clientes solo usan “Entrar a la fila”.
+        </p>
 
-        <ul id="taskList"></ul>
-
-        <div class="row" style="justify-content:flex-end;">
-          <button class="btn danger" id="clearDone">Borrar completadas</button>
-        </div>
+        <div class="pill">ID de la fila: <b id="qid"></b></div>
       </section>
     </div>
   </div>
 
-<script>
-(() => {
-  const $today = document.getElementById("today");
-  const $notes = document.getElementById("notes");
-  const $noteStatus = document.getElementById("noteStatus");
+  <!-- Firebase (CDN) -->
+  <script type="module">
+    // 1) Cambia esto por el "ID" del negocio:
+    const QUEUE_ID = "demo-negocio-1";
 
-  const $taskInput = document.getElementById("taskInput");
-  const $addTask = document.getElementById("addTask");
-  const $taskList = document.getElementById("taskList");
-  const $count = document.getElementById("count");
-  const $clearNotes = document.getElementById("clearNotes");
-  const $clearDone = document.getElementById("clearDone");
+    // 2) Pega tu firebaseConfig aquí (Firebase > Project settings > Your apps > Config):
+    const firebaseConfig = {
+      // apiKey: "…",
+      // authDomain: "…",
+      // projectId: "…",
+      // storageBucket: "…",
+      // messagingSenderId: "…",
+      // appId: "…"
+    };
 
-  const NOTES_KEY = "daily_notes_v1";
-  const TASKS_KEY = "daily_tasks_v1";
+    // --- Imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, getDoc,
+      onSnapshot, query, orderBy, serverTimestamp, writeBatch, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-  const fmt = new Intl.DateTimeFormat("es-CO", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
-  $today.textContent = fmt.format(new Date());
+    const $ = (id) => document.getElementById(id);
 
-  // Notes
-  $notes.value = localStorage.getItem(NOTES_KEY) || "";
-  let noteTimer = null;
+    $("qid").textContent = QUEUE_ID;
 
-  function setStatus(txt){ $noteStatus.textContent = txt; }
-  $notes.addEventListener("input", () => {
-    setStatus("Guardando...");
-    clearTimeout(noteTimer);
-    noteTimer = setTimeout(() => {
-      localStorage.setItem(NOTES_KEY, $notes.value);
-      setStatus("Guardado");
-    }, 300);
-  });
+    // --- Guardar “mi ticket” en el navegador
+    const MY_KEY = "turnolive_my_ticket_" + QUEUE_ID;
+    const getMyId = () => localStorage.getItem(MY_KEY);
+    const setMyId = (v) => localStorage.setItem(MY_KEY, v);
+    const clearMyId = () => localStorage.removeItem(MY_KEY);
 
-  $clearNotes.addEventListener("click", () => {
-    if (!confirm("¿Borrar todas las notas?")) return;
-    $notes.value = "";
-    localStorage.setItem(NOTES_KEY, "");
-    setStatus("Guardado");
-  });
-
-  // Tasks
-  let tasks = [];
-  try { tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || "[]"); } catch { tasks = []; }
-
-  function saveTasks(){ localStorage.setItem(TASKS_KEY, JSON.stringify(tasks)); }
-  function pendingCount(){ return tasks.filter(t => !t.done).length; }
-
-  function render(){
-    $taskList.innerHTML = "";
-    for (const t of tasks) {
-      const li = document.createElement("li");
-
-      const chk = document.createElement("input");
-      chk.type = "checkbox";
-      chk.checked = t.done;
-      chk.addEventListener("change", () => {
-        t.done = chk.checked;
-        saveTasks();
-        render();
-      });
-
-      const text = document.createElement("div");
-      text.style.flex = "1";
-      text.textContent = t.text;
-      if (t.done) text.classList.add("done");
-
-      const del = document.createElement("button");
-      del.className = "btn danger";
-      del.textContent = "Eliminar";
-      del.addEventListener("click", () => {
-        tasks = tasks.filter(x => x.id !== t.id);
-        saveTasks();
-        render();
-      });
-
-      li.appendChild(chk);
-      li.appendChild(text);
-      li.appendChild(del);
-      $taskList.appendChild(li);
+    // --- Init
+    let app, db;
+    try {
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      $("status").textContent = "Conectado";
+    } catch (e) {
+      $("status").textContent = "Falta configurar Firebase";
+      console.error(e);
+      alert("Falta pegar tu firebaseConfig. Ve a Firebase > Project settings > Web app config.");
     }
-    $count.textContent = String(pendingCount());
-  }
 
-  function add(){
-    const v = $taskInput.value.trim();
-    if (!v) return;
-    tasks.unshift({ id: crypto.randomUUID(), text: v, done:false });
-    $taskInput.value = "";
-    saveTasks();
-    render();
-  }
+    const ticketsCol = collection(db, "queues", QUEUE_ID, "tickets");
 
-  $addTask.addEventListener("click", add);
-  $taskInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") add();
-  });
+    // --- Realtime render
+    const q = query(ticketsCol, orderBy("createdAt", "asc"));
+    onSnapshot(q, (snap) => {
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
 
-  $clearDone.addEventListener("click", () => {
-    tasks = tasks.filter(t => !t.done);
-    saveTasks();
-    render();
-  });
+      $("count").textContent = String(items.length);
 
-  render();
-})();
-</script>
+      // my turn
+      const myId = getMyId();
+      const myIndex = myId ? items.findIndex(x => x.id === myId) : -1;
+      $("myTurn").textContent = myIndex >= 0 ? String(myIndex + 1) : "—";
+
+      // list
+      const ul = $("list");
+      ul.innerHTML = "";
+      items.forEach((t, idx) => {
+        const li = document.createElement("li");
+        const left = document.createElement("div");
+        left.innerHTML = `<b>#${idx+1}</b> <span class="muted">${escapeHtml(t.name || "Sin nombre")}</span>`;
+        const right = document.createElement("span");
+        right.className = "tag";
+        right.textContent = (t.id === myId) ? "TÚ" : "EN ESPERA";
+        li.appendChild(left);
+        li.appendChild(right);
+        ul.appendChild(li);
+      });
+    }, (err) => {
+      console.error(err);
+      $("status").textContent = "Error";
+    });
+
+    // --- Actions: Join
+    $("btnJoin").addEventListener("click", async () => {
+      const name = $("name").value.trim();
+      if (!name) return alert("Escribe tu nombre.");
+
+      // If already in queue, do nothing
+      const existing = getMyId();
+      if (existing) {
+        const d = await getDoc(doc(ticketsCol, existing));
+        if (d.exists()) return alert("Ya estás en la fila.");
+        // if not exists anymore, continue and recreate
+      }
+
+      // Create a ticket id
+      const id = crypto.randomUUID();
+      await setDoc(doc(ticketsCol, id), {
+        name,
+        createdAt: serverTimestamp()
+      });
+      setMyId(id);
+      alert("Listo: ya estás en la fila ✅");
+    });
+
+    // --- Actions: Leave
+    $("btnLeave").addEventListener("click", async () => {
+      const myId = getMyId();
+      if (!myId) return alert("No estás en la fila.");
+      await deleteDoc(doc(ticketsCol, myId));
+      clearMyId();
+      alert("Saliste de la fila.");
+    });
+
+    // --- Admin: Next (remove first ticket)
+    $("btnNext").addEventListener("click", async () => {
+      const snap = await getDocs(q);
+      const first = snap.docs[0];
+      if (!first) return alert("No hay nadie en la fila.");
+      await deleteDoc(doc(ticketsCol, first.id));
+    });
+
+    // --- Admin: Clear
+    $("btnClear").addEventListener("click", async () => {
+      if (!confirm("¿Vaciar toda la fila?")) return;
+      const snap = await getDocs(q);
+      const batch = writeBatch(db);
+      snap.docs.forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    });
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[s]));
+    }
+  </script>
 </body>
 </html>
